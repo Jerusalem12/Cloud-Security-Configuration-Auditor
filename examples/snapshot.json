@@ -1,0 +1,74 @@
+{
+  "buckets": [
+    {
+      "id": "demo-bucket",
+      "block_public_acls": false,
+      "ignore_public_acls": true,
+      "block_public_policy": true,
+      "restrict_public_buckets": true,
+      "encrypted": false
+    },
+    {
+      "id": "secure-bucket",
+      "block_public_acls": true,
+      "ignore_public_acls": true,
+      "block_public_policy": true,
+      "restrict_public_buckets": true,
+      "encrypted": true
+    }
+  ],
+  "iam_users": [
+    {
+      "id": "demo-user",
+      "mfa": false
+    },
+    {
+      "id": "secure-user",
+      "mfa": true
+    }
+  ],
+  "security_groups": [
+    {
+      "id": "demo-sg",
+      "ingress": [
+        {
+          "protocol": "tcp",
+          "from_port": 22,
+          "to_port": 22,
+          "cidr": "0.0.0.0/0"
+        }
+      ]
+    },
+    {
+      "id": "secure-sg",
+      "ingress": [
+        {
+          "protocol": "tcp",
+          "from_port": 22,
+          "to_port": 22,
+          "cidr": "10.0.0.0/24"
+        }
+      ]
+    }
+  ],
+  "trails": [
+    {
+      "id": "demo-trail",
+      "logging": false
+    },
+    {
+      "id": "secure-trail",
+      "logging": true
+    }
+  ],
+  "volumes": [
+    {
+      "id": "demo-volume",
+      "encrypted": false
+    },
+    {
+      "id": "secure-volume",
+      "encrypted": true
+    }
+  ]
+}
